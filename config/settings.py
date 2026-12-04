@@ -10,11 +10,9 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
-import os
 from pathlib import Path
-from dotenv import load_dotenv
 
-load_dotenv()
+from .database import POSTGRES
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -85,11 +83,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'warehouse_db',
-        'USER': 'postgres',
-        'PASSWORD': 'y250576H',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'NAME': POSTGRES['dbname'],
+        'USER': POSTGRES['user'],
+        'PASSWORD': POSTGRES['password'],
+        'HOST': POSTGRES['host'],
+        'PORT': POSTGRES['port'],
     }
 }
 
